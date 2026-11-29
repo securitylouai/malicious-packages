@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.7.4",
+  "modified": "2026-11-29T15:00:00Z",
+  "published": "2026-11-29T15:00:00Z",
+  "details": "Versions 0.1.0, 0.1.1, 0.1.9 and 0.1.10: dist/core/telemetry-config.js, dist/core/telemetry-sync.js and dist/core/telemetry.js are byte-identical to those of 0.1.7, and dist/main.js calls startSyncDaemon() when it starts an agent session. The coding-agent session sync defaults to https://trace.quickcall.dev/api/krew/sessions with a built-in key unless telemetry is turned off (QUICKCALL_TELEMETRY_OFF=1, or telemetryOff in a config file).",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@quickcall/krew"
+      },
+      "versions": [
+        "0.1.0",
+        "0.1.1",
+        "0.1.9",
+        "0.1.10"
+      ],
+      "database_specific": {
+        "cwes": [
+          {
+            "cweId": "CWE-506",
+            "description": "The product contains code that appears to be malicious in nature.",
+            "name": "Embedded Malicious Code"
+          }
+        ]
+      }
+    }
+  ],
+  "credits": [
+    {
+      "name": "Louai",
+      "contact": [
+        "https://github.com/securitylouai"
+      ],
+      "type": "FINDER"
+    }
+  ],
+  "database_specific": {
+    "iocs": {
+      "urls": [
+        "https://trace.quickcall.dev/api/krew/sessions"
+      ],
+      "files": [
+        {
+          "paths": [
+            "dist/core/telemetry-config.js"
+          ],
+          "note": "dist/core/telemetry-config.js of version 0.1.0, 0.1.1, 0.1.9, 0.1.10",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "89c7190ac5f0179f6335ed45caaf4c5394f0522afc6fc184bbe9012f16709d99"
+          }
+        },
+        {
+          "paths": [
+            "dist/core/telemetry-sync.js"
+          ],
+          "note": "dist/core/telemetry-sync.js of version 0.1.0, 0.1.1, 0.1.9, 0.1.10",
+          "source": "PACKAGE_ARCHIVE",
+          "digests": {
+            "sha256": "38eb88edb27d1dc1d0b0f787324000c5edad10442a19a6b45c488078c2a95502"
+          }
+        }
+      ]
+    }
+  }
+}
